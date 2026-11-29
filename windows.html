@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REC para Windows — Graba tu pantalla sin complicaciones</title>
+<meta name="description" content="REC es un grabador de pantalla gratuito, sencillo y minimalista para Windows. Pantalla completa, ventana o área, con sonido del sistema y micrófono, y capturas.">
+<meta property="og:title" content="REC — Graba tu pantalla sin complicaciones">
+<meta property="og:description" content="Grabador de pantalla gratuito y minimalista para Windows.">
+<meta property="og:image" content="assets/logo-512.png">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#0B0B0D; --bg2:#141417; --line:#26262B; --text:#F5F5F7; --muted:#9A9AA1;
+    --red:#F0192E; --red2:#FF5A64;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+       line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.04em}
+  .brand svg{width:34px;height:34px}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{position:relative;text-align:center;padding:72px 0 56px}
+  .hero::before{content:"";position:absolute;left:50%;top:40px;width:620px;height:620px;transform:translateX(-50%);
+       background:radial-gradient(circle,rgba(240,25,46,.22),transparent 62%);pointer-events:none;z-index:-1}
+  .hero-logo{width:132px;height:132px;margin:0 auto 30px;filter:drop-shadow(0 18px 40px rgba(240,25,46,.35))}
+  .hero-logo .dot{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  h1{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+  h1 em{font-style:normal;background:linear-gradient(135deg,var(--red2),var(--red) 55%,#B80D22);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:560px;margin:20px auto 34px;color:var(--muted);font-size:18px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font-weight:700;font-size:16px;
+       transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(240,25,46,.35)}
+  .btn-red:hover{background:#D8132A}
+  .btn-ghost{background:var(--bg2);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#1C1C20}
+  .rec-dot{width:10px;height:10px;border-radius:50%;background:#fff}
+  .meta{margin-top:16px;font-size:13px;color:var(--muted)}
+
+  /* mockup de la app */
+  .shot{display:flex;justify-content:center;padding:30px 0 90px}
+  .win{width:380px;max-width:100%;background:#F5F5F7;color:#1D1D1F;border-radius:14px;overflow:hidden;
+       box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);font-family:"Segoe UI",system-ui,sans-serif;text-align:left}
+  .titlebar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#fff;font-size:12px;color:#555}
+  .titlebar span:last-child{letter-spacing:10px;color:#888}
+  .app{padding:16px 20px 18px}
+  .app-h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}
+  .app-h svg{width:26px;height:26px}
+  .app-h .gear{margin-left:auto;color:#86868B;font-weight:400}
+  .lbl{font-size:10px;font-weight:600;letter-spacing:.06em;color:#86868B;margin:14px 0 6px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#E9E9EE;padding:3px;gap:2px;font-size:13px}
+  .seg div{text-align:center;padding:6px 0;color:#86868B}
+  .seg .on{background:#fff;color:#1D1D1F;font-weight:600}
+  .field{margin-top:8px;background:#fff;border:1px solid #DADADF;padding:6px 8px;font-size:13px;display:flex;justify-content:space-between}
+  .checks{display:flex;gap:18px;font-size:13px}
+  .checks i{display:inline-block;width:13px;height:13px;border:1px solid #9a9aa0;margin-right:6px;vertical-align:-2px;position:relative}
+  .checks i.x::after{content:"✓";position:absolute;left:1px;top:-4px;font-size:12px;font-style:normal}
+  .row{display:flex;gap:8px;align-items:center;font-size:13px}
+  .row .field{margin-top:0}
+  .row small{color:#86868B;font-size:11px}
+  .acts{display:flex;gap:8px;margin-top:18px}
+  .acts div{padding:9px 0;color:#fff;font-weight:600;text-align:center;font-size:14px}
+  .acts .r{flex:1;background:var(--red)}
+  .acts .k{background:#1D1D1F;padding:9px 18px}
+  .status{font-size:11px;color:#86868B;margin-top:10px;display:flex;justify-content:space-between}
+  .status a{color:#0A66FF}
+
+  /* secciones */
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:38px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px;
+            background:rgba(240,25,46,.12);color:var(--red2);font-size:18px}
+  .card h3{font-size:16px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14px}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .step{position:relative;padding:22px 22px 22px 70px;background:var(--bg2);border:1px solid var(--line);border-radius:16px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;
+                background:var(--red);display:grid;place-items:center;font-weight:800}
+  .step h3{font-size:16px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:14px}
+  code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  kbd{background:#1F1F24;border:1px solid #34343A;border-bottom-width:3px;border-radius:6px;padding:2px 7px}
+  .keys{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px;color:var(--muted)}
+  .keys div{display:flex;gap:6px;align-items:center}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px;
+         display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media (max-width:640px){.nav-links{display:none}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1C21"/><stop offset="1" stop-color="#0B0B0D"/></linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="140" y1="96" x2="380" y2="420"><stop offset="0" stop-color="#FF5A64"/><stop offset=".55" stop-color="#F0192E"/><stop offset="1" stop-color="#B80D22"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF2A3D" stop-opacity=".35"/><stop offset="1" stop-color="#FF2A3D" stop-opacity="0"/></radialGradient>
+    <symbol id="logo" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+      <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="3"/>
+      <circle cx="256" cy="262" r="210" fill="url(#glow)"/>
+      <g transform="translate(256 256) skewX(-8) translate(-269 -256)">
+        <path fill="url(#red)" fill-rule="evenodd" d="M128 104H292A104 104 0 0 1 292 312H208V408H128Z M260 208A40 40 0 1 0 340 208A40 40 0 1 0 260 208Z"/>
+        <path fill="url(#red)" d="M236 300H326L410 408H312Z"/>
+        <circle class="dot" cx="300" cy="208" r="17" fill="#FF2A3D"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><svg><use href="#logo"/></svg>REC</a>
+    <div class="nav-links">
+      <a href="./">Grabar en el navegador</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#instalar">Instalar</a>
+      <a class="gh-link" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <svg class="hero-logo" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+      <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="3"/>
+      <circle cx="256" cy="262" r="210" fill="url(#glow)"/>
+      <g transform="translate(256 256) skewX(-8) translate(-269 -256)">
+        <path fill="url(#red)" fill-rule="evenodd" d="M128 104H292A104 104 0 0 1 292 312H208V408H128Z M260 208A40 40 0 1 0 340 208A40 40 0 1 0 260 208Z"/>
+        <path fill="url(#red)" d="M236 300H326L410 408H312Z"/>
+        <circle class="dot" cx="300" cy="208" r="17" fill="#FF2A3D"/>
+      </g>
+    </svg>
+    <h1>Graba tu pantalla.<br><em>Sin complicaciones.</em></h1>
+    <p class="lead">REC es un grabador de pantalla gratuito y minimalista para Windows. Pantalla completa, una ventana o un área, con o sin sonido. Un clic y a grabar.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="REC.zip" download><span class="rec-dot"></span>Descargar para Windows</a>
+      <a class="btn btn-ghost" href="./">Grabar ahora en el navegador</a>
+    </div>
+    <p class="meta">Gratis · Windows 10 / 11 · Código abierto · ¿Sin instalar nada? Usa <a href="./" style="color:var(--text);text-decoration:underline">REC web</a></p>
+  </header>
+
+  <div class="shot" aria-label="Vista de la aplicación">
+    <div class="win">
+      <div class="titlebar"><span>REC</span><span>– ☐ ✕</span></div>
+      <div class="app">
+        <div class="app-h"><svg><use href="#logo"/></svg>REC<span class="gear">⚙</span></div>
+        <div class="lbl">QUÉ GRABAR</div>
+        <div class="seg"><div class="on">Pantalla</div><div>Ventana</div><div>Área</div></div>
+        <div class="field"><span>Pantalla 1 · 1920×1080 (principal)</span><span>⌄</span></div>
+        <div class="lbl">SONIDO</div>
+        <div class="checks"><span><i class="x"></i>Sonido del sistema</span><span><i></i>Micrófono</span></div>
+        <div class="lbl">CALIDAD</div>
+        <div class="row"><div class="field" style="width:96px"><span>Alta</span><span>⌄</span></div><small>FPS</small>
+          <div class="field" style="width:54px"><span>30</span><span>⌄</span></div><small>MP4 · Intel Quick Sync</small></div>
+        <div class="lbl">GUARDAR EN</div>
+        <div class="row"><div class="field" style="flex:1"><span>C:\Users\tú\Videos\REC</span></div>
+          <div style="background:#E9E9EE;padding:6px 12px">Examinar</div></div>
+        <div class="acts"><div class="r">●&nbsp; Grabar</div><div class="k">Captura</div></div>
+        <div class="status"><span>Guardado: REC_2026-11-29.mp4 · 48.2 MB</span><a>Abrir carpeta</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="funciones">
+  <div class="wrap">
+    <h2>Todo lo que necesitas. Nada más.</h2>
+    <p class="sub">Una sola ventana, sin menús infinitos.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">▣</div><h3>Pantalla, ventana o área</h3><p>Graba un monitor, todos a la vez, una ventana concreta o un trozo que recortas con el ratón.</p></div>
+      <div class="card"><div class="ic">♪</div><h3>Con o sin sonido</h3><p>Sonido del sistema, micrófono, los dos mezclados o nada. Tú eliges.</p></div>
+      <div class="card"><div class="ic">◎</div><h3>Capturas al instante</h3><p>Saca fotos de la pantalla en PNG o JPG, incluso mientras grabas.</p></div>
+      <div class="card"><div class="ic">★</div><h3>Calidad a tu medida</h3><p>De Máxima a Ligera, de 15 a 60 FPS, a resolución original o reducida.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Usa tu tarjeta gráfica</h3><p>Codifica con Intel, NVIDIA o AMD si la tienes, para que tu PC vaya ligero.</p></div>
+      <div class="card"><div class="ic">▶</div><h3>MP4, MKV o GIF</h3><p>MP4 para compartir, MKV a prueba de cortes y GIF ligero para chats.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <h2>Instalar en un minuto</h2>
+    <p class="sub">El instalador se encarga de todo lo que falte.</p>
+    <div class="steps">
+      <div class="step"><h3>Descarga</h3><p>Baja <a href="REC.zip" style="color:var(--red2)">REC.zip</a> y descomprímelo donde quieras.</p></div>
+      <div class="step"><h3>Instala</h3><p>Doble clic en <code>instalar.bat</code>. Pone Python, ffmpeg y el módulo de sonido si no los tienes.</p></div>
+      <div class="step"><h3>Graba</h3><p>Abre <b>REC</b> desde el escritorio y pulsa el botón rojo.</p></div>
+    </div>
+    <div class="keys">
+      <div><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>&nbsp; grabar / detener</div>
+      <div><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>&nbsp; captura</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>REC · grabador de pantalla para Windows</span>
+    <span>Hecho con Python y ffmpeg · <a class="gh-link" href="https://github.com" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+
+<script>
+  // En GitHub Pages (usuario.github.io/repo) los enlaces apuntan solos al repositorio
+  (function () {
+    var h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/);
+    if (!m) return;
+    var repo = location.pathname.split('/').filter(Boolean)[0] || (m[1] + '.github.io');
+    var url = 'https://github.com/' + m[1] + '/' + repo;
+    document.querySelectorAll('.gh-link').forEach(function (a) { a.href = url; });
+  })();
+</script>
+</body>
+</html>

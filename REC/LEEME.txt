@@ -1,0 +1,28 @@
+REC - grabador de pantalla
+==========================
+
+PRIMERA VEZ
+  1. Doble clic en  instalar.bat  (instala Python, ffmpeg y el modulo de sonido si faltan).
+  2. Abre "REC" desde el escritorio, el menu Inicio o REC.bat.
+
+USO
+  - Elige que grabar:  Pantalla (una o todas) · Ventana · Area.
+  - Marca "Sonido del sistema" y/o "Microfono" (o ninguno para grabar sin sonido).
+  - Calidad:  Maxima / Alta / Media / Ligera   y  FPS: 15 / 24 / 30 / 60.
+  - "Examinar" para elegir donde se guardan videos y capturas.
+  - Boton rojo = Grabar. Para parar: barra flotante "Detener", o Ctrl+Alt+R.
+  - "Captura" = foto de lo seleccionado (en modo Area te deja recortar). Atajo: Ctrl+Alt+S.
+
+CONFIGURACION (rueda ⚙)
+  - Formato: MP4 (recomendado), MKV (no se corrompe si se va la luz), GIF (ligero, sin sonido).
+  - Resolucion: reduce a 1080p/720p/480p para archivos mas pequenos.
+  - Codificador: Automatico usa la tarjeta grafica (Intel/NVIDIA/AMD) si la hay: menos CPU.
+  - Cuenta atras, cursor visible, ocultar la ventana al grabar, barra flotante.
+  - Ajuste de sincronia del audio (ms) por si notaras desfase.
+  - "Ver ultimo error" si algo falla.
+
+CONSEJOS
+  - Mejor calidad: Alta o Maxima + 60 FPS + Original.
+  - Mas ligero: Ligera + 24 FPS + 720p.
+  - En modo Ventana se graba la zona de esa ventana: no la muevas mientras grabas.
+  - "Sonido del sistema" graba todo lo que suena en el PC (no solo una ventana).

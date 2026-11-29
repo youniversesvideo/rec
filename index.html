@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REC — Grabador de pantalla online</title>
+<meta name="description" content="REC graba tu pantalla, una ventana, una pestaña o un área desde el navegador, con sonido del sistema y micrófono. Gratis, sin instalar nada.">
+<meta property="og:title" content="REC — Grabador de pantalla online">
+<meta property="og:description" content="Graba tu pantalla desde el navegador. Gratis y sin instalar nada.">
+<meta property="og:image" content="assets/logo-512.png">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="rec.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1C21"/><stop offset="1" stop-color="#0B0B0D"/></linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="140" y1="96" x2="380" y2="420"><stop offset="0" stop-color="#FF5A64"/><stop offset=".55" stop-color="#F0192E"/><stop offset="1" stop-color="#B80D22"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF2A3D" stop-opacity=".35"/><stop offset="1" stop-color="#FF2A3D" stop-opacity="0"/></radialGradient>
+    <symbol id="logo" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+      <circle cx="256" cy="262" r="210" fill="url(#glow)"/>
+      <g transform="translate(256 256) skewX(-8) translate(-269 -256)">
+        <path fill="url(#red)" fill-rule="evenodd" d="M128 104H292A104 104 0 0 1 292 312H208V408H128Z M260 208A40 40 0 1 0 340 208A40 40 0 1 0 260 208Z"/>
+        <path fill="url(#red)" d="M236 300H326L410 408H312Z"/>
+        <circle cx="300" cy="208" r="17" fill="#FF2A3D"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="./"><svg><use href="#logo"/></svg>REC<span class="badge">web</span></a>
+  <nav>
+    <a href="windows.html">App para Windows</a>
+    <a class="gh-link" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="win" aria-label="Grabador">
+    <div class="app-h">
+      <svg><use href="#logo"/></svg><span>REC</span>
+      <button id="gear" class="icon-btn" title="Configuración" aria-label="Configuración">⚙</button>
+    </div>
+
+    <div id="unsupported" class="warn" hidden>
+      Tu navegador no permite grabar la pantalla. Abre REC en un ordenador con <b>Chrome</b>, <b>Edge</b> o <b>Firefox</b>.
+    </div>
+
+    <div class="lbl">Qué grabar</div>
+    <div class="seg" id="modes">
+      <button data-mode="screen">Pantalla</button>
+      <button data-mode="window">Ventana</button>
+      <button data-mode="tab">Pestaña</button>
+      <button data-mode="area">Área</button>
+    </div>
+    <p class="hint" id="modeHint"></p>
+
+    <div class="lbl">Sonido</div>
+    <div class="checks">
+      <label><input type="checkbox" id="sys"> Sonido del sistema</label>
+      <label><input type="checkbox" id="mic"> Micrófono</label>
+    </div>
+    <div id="micRow" class="field-row" hidden>
+      <select id="micSel" aria-label="Micrófono"><option value="">Micrófono predeterminado</option></select>
+    </div>
+
+    <div class="lbl">Calidad</div>
+    <div class="field-row">
+      <select id="quality" aria-label="Calidad">
+        <option>Máxima</option><option>Alta</option><option>Media</option><option>Ligera</option>
+      </select>
+      <span class="small">FPS</span>
+      <select id="fps" aria-label="Fotogramas por segundo" class="narrow">
+        <option>15</option><option>24</option><option>30</option><option>60</option>
+      </select>
+      <span class="small" id="qinfo"></span>
+    </div>
+
+    <div class="lbl">Guardar en</div>
+    <div class="field-row">
+      <input id="folder" readonly aria-label="Carpeta de destino">
+      <button id="browse" class="soft">Examinar</button>
+    </div>
+    <button id="reauth" class="link" hidden>Permitir guardar otra vez en esta carpeta</button>
+
+    <div class="acts">
+      <button id="rec" class="r"><span class="dot"></span><span id="recTxt">Grabar</span></button>
+      <button id="shot" class="k">Captura</button>
+    </div>
+    <div class="acts2" id="recExtra" hidden>
+      <button id="pause" class="soft">Pausa</button>
+      <button id="pipBtn" class="soft">Barra flotante</button>
+    </div>
+
+    <div class="status"><span id="status">Listo</span></div>
+    <p class="keys"><kbd>Alt</kbd>+<kbd>R</kbd> grabar / detener · <kbd>Alt</kbd>+<kbd>S</kbd> captura · <kbd>Alt</kbd>+<kbd>P</kbd> pausa</p>
+  </section>
+
+  <section class="list" aria-label="Grabaciones">
+    <h2>Grabaciones</h2>
+    <p class="sub">Lo que grabes aparece aquí. Si eliges una carpeta con Examinar, se guarda ahí directamente; si no, se descarga.</p>
+    <div id="items"></div>
+    <div id="empty" class="empty">
+      <svg><use href="#logo"/></svg>
+      <p>Aún no hay nada. Pulsa <b>Grabar</b> o <b>Captura</b>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>REC · todo se graba en tu equipo, nada se sube a internet.</span>
+  <span><a href="windows.html">Descargar la app para Windows</a> · <a class="gh-link" href="https://github.com" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h3>Configuración</h3>
+    <div class="lbl">Vídeo</div>
+    <label class="opt">Formato
+      <select id="fmt"><option value="auto">Automático (MP4)</option><option value="mp4">MP4</option><option value="webm">WebM</option></select>
+    </label>
+    <label class="opt">Resolución
+      <select id="res"><option>Original</option><option>1440p</option><option>1080p</option><option>720p</option><option>480p</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="cursor"> Mostrar el cursor</label>
+    <div class="lbl">Grabación</div>
+    <label class="opt">Cuenta atrás
+      <select id="countdown"><option value="0">Sin cuenta atrás</option><option value="3">3 segundos</option><option value="5">5 segundos</option><option value="10">10 segundos</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="pip"> Barra flotante con Detener (Chrome y Edge)</label>
+    <div class="lbl">Capturas</div>
+    <label class="opt">Formato
+      <select id="shotFmt"><option value="png">PNG (sin pérdida)</option><option value="jpg">JPG (más ligero)</option></select>
+    </label>
+    <label class="opt">Esperar antes de capturar
+      <select id="shotDelay"><option value="0">Nada</option><option value="2">2 segundos</option><option value="3">3 segundos</option><option value="5">5 segundos</option></select>
+    </label>
+    <div class="lbl">Guardado</div>
+    <label class="chk"><input type="checkbox" id="autoDl"> Descargar automáticamente si no hay carpeta elegida</label>
+    <p class="small" id="support"></p>
+    <div class="dlg-acts">
+      <button type="button" id="reset" class="link">Restablecer</button>
+      <button class="k" value="ok">Listo</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="area" class="overlay" hidden>
+  <div class="area-box">
+    <p class="area-title">Arrastra sobre la imagen para elegir la zona</p>
+    <div id="stage" class="stage"><video id="areaVideo" muted playsinline></video><div id="sel" hidden><span id="selSize"></span></div></div>
+    <div class="area-acts">
+      <button id="areaCancel" class="soft">Cancelar</button>
+      <button id="areaFull" class="soft">Todo</button>
+      <button id="areaOk" class="r" disabled>Grabar esta zona</button>
+    </div>
+  </div>
+</div>
+
+<div id="count" class="overlay count" hidden><span id="countN">3</span><small>Esc para cancelar</small></div>
+
+<script src="https://cdn.jsdelivr.net/npm/fix-webm-duration@1.0.6/fix-webm-duration.js" defer></script>
+<script src="rec.js" defer></script>
+</body>
+</html>
